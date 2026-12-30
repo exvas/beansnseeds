@@ -76,8 +76,6 @@ def execute(filters=None):
 
     # Convert to tuple for SQL IN clause
     invoice_tuple = tuple(invoice_set)
-    if len(invoice_tuple) == 1:
-        invoice_tuple = f"('{invoice_tuple[0]}')"
 
     # Get PREVIOUS payments (before from_date)
     prev_payments_pe = []

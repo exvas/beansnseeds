@@ -2,12 +2,10 @@
 # For license information, please see license.txt
 # sammish.thundiyil@gmail.com
 
-from __future__ import unicode_literals
 import frappe
 from erpnext.stock.doctype.item.item import get_last_purchase_details
-from frappe.utils import flt
+from frappe.utils import flt, getdate, today
 from erpnext.stock.stock_ledger import get_previous_sle
-from datetime import *
 def get_columns():
 	return [
 		{"label": "Item Code", "fieldname": "item_code", "fieldtype": "Data", "width": "100"},
@@ -22,7 +20,7 @@ def get_columns():
 
 def execute(filters=None):
 	columns, data = get_columns(), []
-	date = datetime.now().date()
+	date = getdate(today())
 	if filters.get("date"):
 		date = filters.get("date")
 	condition = ""
@@ -41,13 +39,11 @@ def execute(filters=None):
 								INNER JOIN `tabLanded Cost Item` LCI ON LCI.parent = LCV.name 
 								WHERE LCI.item_code=%s and LCV.docstatus = 1 ORDER BY LCV.creation DESC LIMIT 1 """, item.name, as_dict=1)
 		if len(item_price) == 0:
-			add_item_without_price_list(item, item_price,lcr,item_defaults,filters,data)
+			add_item_without_price_list(item, item_price,lcr,item_defaults, filters, data, date)
 		else:
-			add_item_with_price_list(item, item_price, lcr, item_defaults, filters, data)
-	print(columns)
-	print(data)
+			add_item_with_price_list(item, item_price, lcr, item_defaults, filters, data, date)
 	return columns, data
-def add_item_with_price_list(item, item_price,lcr,item_defaults,filters,data):
+def add_item_with_price_list(item, item_price,lcr,item_defaults, filters, data, date):
 	for i in item_price:
 		obj = {
 			"item_code": item.item_code,
@@ -78,7 +74,7 @@ def add_item_with_price_list(item, item_price,lcr,item_defaults,filters,data):
 				data.append(obj)
 		else:
 			data.append(obj)
-def add_item_without_price_list(item, item_price,lcr,item_defaults,filters,data):
+def add_item_without_price_list(item, item_price,lcr,item_defaults, filters, data, date):
 	obj = {
 		"item_code": item.item_code,
 		"item_name": item.item_name,
@@ -113,7 +109,7 @@ def get_previous_stock(item_code, warehouse, date):
 		"item_code": item_code,
 		"warehouse": warehouse,
 		"posting_date": date,
-		"posting_time": "11:59:59"
+		"posting_time": "23:59:59"
 	})
 	return previous_sle.get("qty_after_transaction") or 0
 
