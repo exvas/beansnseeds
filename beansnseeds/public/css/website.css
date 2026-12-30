@@ -154,6 +154,7 @@ h1 { max-width: 13em; font-size: clamp(2.4rem, 5vw, 4.75rem); }
 .contact p { max-width: 24em; margin-top: 1.25rem; }
 .contact-lines { display: grid; justify-items: start; gap: 0.75rem; }
 .contact-lines a { color: var(--blue); font-size: clamp(1.45rem, 3.2vw, 2.75rem); line-height: 1.25; letter-spacing: -0.015em; text-decoration: none; overflow-wrap: anywhere; }
+.contact address { margin-top: 1.25rem; font-style: normal; }
 
 /* Footer */
 .site-footer { background: var(--ink); color: var(--white); }
