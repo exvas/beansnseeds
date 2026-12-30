@@ -131,7 +131,8 @@
 	</div>
 	{% if(filters.show_future_payments) { %}
 		{% var balance_row = data.slice(-1).pop();
-			var start = report.columns.findIndex((elem) => (elem.fieldname == 'age'));
+			/* the column before the first range: in ERPNext 16 that is the not-due-yet column */
+			var start = report.columns.findIndex((elem) => (elem.fieldname == 'range1')) - 1;
 			var range1 = report.columns[start].label;
 			var range2 = report.columns[start+1].label;
 			var range3 = report.columns[start+2].label;
